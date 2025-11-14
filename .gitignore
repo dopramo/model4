@@ -1,0 +1,89 @@
+# .gitignore - Exclude dependencies and temporary files
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+.env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Video files and outputs (don't commit processed videos)
+uploads/
+outputs/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Logs
+*.log
+
+# Model weights (download separately)
+experiments/pretrained_models/*.pth
+FLOL-main/weights/*.pth
+models/*.pth
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# OS specific
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Node modules (if adding React frontend)
+node_modules/

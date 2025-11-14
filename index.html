@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Enhancement Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .model-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .model-icon {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .model-card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .model-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .model-features {
+            list-style: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .model-features li {
+            padding: 5px 0;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .model-features li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .status-online {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .port-info {
+            text-align: center;
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        .features-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .features-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-item h4 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 AI Video Enhancement Suite</h1>
+            <p>Professional video processing powered by state-of-the-art AI models</p>
+        </header>
+
+        <div class="features-section">
+            <h3>✨ Common Features</h3>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <h4>📤 Easy Upload</h4>
+                    <p>Drag & drop or select video files with progress tracking</p>
+                </div>
+                <div class="feature-item">
+                    <h4>⏱️ Real-time Progress</h4>
+                    <p>Live processing status with time estimates</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📊 Quality Metrics</h4>
+                    <p>PSNR & SSIM calculations for enhancement comparison</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔍 Side-by-Side</h4>
+                    <p>Visual comparison of original vs enhanced videos</p>
+                </div>
+                <div class="feature-item">
+                    <h4>⬇️ Quick Download</h4>
+                    <p>Download enhanced and comparison videos instantly</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🚀 Fast Processing</h4>
+                    <p>GPU-accelerated inference for optimal speed</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="color: white; text-align: center; margin-bottom: 30px; font-size: 2em;">Select Your Enhancement Model</h3>
+
+        <div class="models-grid">
+            <!-- Deblur Model -->
+            <a href="http://localhost:8000" class="model-card" target="_blank">
+                <div class="model-icon">🎯</div>
+                <h2>Video Deblurring</h2>
+                <p>Remove motion blur from videos using the Restormer model trained on GoPro dataset. Perfect for action cameras and fast-moving scenes.</p>
+                <ul class="model-features">
+                    <li>Restormer Architecture</li>
+                    <li>Motion Blur Removal</li>
+                    <li>GoPro Optimized</li>
+                    <li>Real-time Preview</li>
+                </ul>
+                <div class="port-info">Port: 8000</div>
+                <div class="status-badge status-online">FastAPI</div>
+            </a>
+
+            <!-- Denoiser Model -->
+            <a href="http://localhost:5001" class="model-card" target="_blank">
+                <div class="model-icon">✨</div>
+                <h2>Video Upscaling</h2>
+                <p>Enhance video resolution using RealESRGAN. Upscale videos by 2x-4x while preserving details and reducing noise.</p>
+                <ul class="model-features">
+                    <li>RealESRGAN Model</li>
+                    <li>Up to 4x Upscaling</li>
+                    <li>Noise Reduction</li>
+                    <li>Multiple Codecs</li>
+                </ul>
+                <div class="port-info">Port: 5001</div>
+                <div class="status-badge status-online">Flask</div>
+            </a>
+
+            <!-- Frame Interpolation Model -->
+            <a href="http://localhost:5002" class="model-card" target="_blank">
+                <div class="model-icon">🎞️</div>
+                <h2>Frame Interpolation</h2>
+                <p>Increase video framerate using FILM (Frame Interpolation for Large Motion). Create smooth slow-motion or higher FPS videos.</p>
+                <ul class="model-features">
+                    <li>FILM Algorithm</li>
+                    <li>FPS Enhancement</li>
+                    <li>Smooth Motion</li>
+                    <li>Large Motion Support</li>
+                </ul>
+                <div class="port-info">Port: 5002</div>
+                <div class="status-badge status-online">Flask</div>
+            </a>
+
+            <!-- Low-light Enhancement Model -->
+            <a href="http://localhost:5003" class="model-card" target="_blank">
+                <div class="model-icon">💡</div>
+                <h2>Low-light Enhancement</h2>
+                <p>Brighten dark videos using FLOL (Fast Low-Light Enhancement). Restore details and colors in low-light conditions.</p>
+                <ul class="model-features">
+                    <li>FLOL Model</li>
+                    <li>Night Mode</li>
+                    <li>Color Restoration</li>
+                    <li>Detail Preservation</li>
+                </ul>
+                <div class="port-info">Port: 5003</div>
+                <div class="status-badge status-online">Flask</div>
+            </a>
+        </div>
+
+        <div class="features-section">
+            <h3>📋 Unified API Endpoints</h3>
+            <p style="color: #666; text-align: center; margin-bottom: 20px;">
+                All models share the same standardized API structure for easy integration
+            </p>
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; font-family: monospace; font-size: 0.9em;">
+                <div style="margin-bottom: 15px;">
+                    <strong>POST</strong> <code>/api/upload</code> - Upload video file
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>POST</strong> <code>/api/process/{job_id}</code> - Start processing
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>GET</strong> <code>/api/status/{job_id}</code> - Check processing status & metrics
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>GET</strong> <code>/api/download/{job_id}?type=enhanced</code> - Download enhanced video
+                </div>
+                <div>
+                    <strong>GET</strong> <code>/api/download/{job_id}?type=comparison</code> - Download comparison video
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>🤖 AI Video Enhancement Suite v1.0</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">
+                Powered by Restormer, RealESRGAN, FILM, and FLOL
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Check backend status on page load
+        const backends = [
+            { name: 'Deblur', url: 'http://localhost:8000/health', cardIndex: 0 },
+            { name: 'Upscaling', url: 'http://localhost:5001/api/config', cardIndex: 1 },
+            { name: 'Interpolation', url: 'http://localhost:5002/health', cardIndex: 2 },
+            { name: 'Low-light', url: 'http://localhost:5003/api/status', cardIndex: 3 }
+        ];
+
+        // Check backend status and update UI
+        async function checkBackendStatus() {
+            const cards = document.querySelectorAll('.model-card');
+            
+            for (let i = 0; i < backends.length; i++) {
+                const backend = backends[i];
+                const card = cards[backend.cardIndex];
+                const badge = card.querySelector('.status-badge');
+                
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 3000);
+                    
+                    const response = await fetch(backend.url, { 
+                        method: 'GET',
+                        signal: controller.signal
+                    });
+                    
+                    clearTimeout(timeoutId);
+                    
+                    if (response.ok) {
+                        console.log(`✓ ${backend.name} is online`);
+                        badge.textContent = 'ONLINE';
+                        badge.className = 'status-badge status-online';
+                    } else {
+                        throw new Error('Not responding');
+                    }
+                } catch (error) {
+                    console.log(`✗ ${backend.name} is offline:`, error.message);
+                    badge.textContent = 'OFFLINE';
+                    badge.className = 'status-badge status-offline';
+                    card.style.opacity = '0.6';
+                    card.style.pointerEvents = 'none';
+                    
+                    // Add offline message
+                    const portInfo = card.querySelector('.port-info');
+                    if (portInfo && !portInfo.querySelector('.offline-msg')) {
+                        const msg = document.createElement('div');
+                        msg.className = 'offline-msg';
+                        msg.style.color = '#721c24';
+                        msg.style.fontSize = '0.85em';
+                        msg.style.marginTop = '5px';
+                        msg.textContent = 'Server not running';
+                        portInfo.appendChild(msg);
+                    }
+                }
+            }
+        }
+
+        // Run status check when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(checkBackendStatus, 500);
+        });
+    </script>
+</body>
+</html>
